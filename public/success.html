@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>¡Compra confirmada! · GLÖD 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .result-page { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; }
+  .result-card { max-width: 560px; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 48px 40px; text-align: center; box-shadow: var(--shadow); }
+  .result-icon { width: 88px; height: 88px; margin: 0 auto 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: white; }
+  .result-icon.ok { background: var(--ok); }
+  .result-icon.fail { background: #c9591f; }
+  .result-icon.pending { background: var(--primary); }
+  .result-card h1 { font-family: var(--t-display); font-size: 32px; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .result-card p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+  .result-meta { background: var(--bg-2); border-radius: 10px; padding: 18px 22px; margin: 24px 0; text-align: left; }
+  .result-meta-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+  .result-meta-row .k { color: var(--ink-soft); font-family: var(--t-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .result-meta-row .v { font-family: var(--t-mono); font-weight: 600; }
+  .result-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .brand-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<div class="result-page">
+  <div class="result-card">
+    <div class="brand-line">
+      <svg width="36" height="36" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a1f4d"/><path d="M 75 20 A 42 42 0 0 0 25 80 A 30 30 0 0 1 75 20 Z" fill="#fff" opacity="0.9"/><text x="50" y="56" font-size="18" font-family="Space Grotesk,sans-serif" font-weight="700" fill="white" text-anchor="middle">GLÖD</text></svg>
+      <span style="font-family:'Space Grotesk'; font-weight:700; color: var(--primary); letter-spacing:0.04em;">GLÖD 3D PRINTS</span>
+    </div>
+    <div class="result-icon ok">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1>¡Tu pago fue aprobado!</h1>
+    <p>Gracias por tu compra. Te enviamos el comprobante por email y vamos a empezar la producción en las próximas horas.</p>
+    <div class="result-meta" id="meta">
+      <div class="result-meta-row"><span class="k">Pedido</span><span class="v" id="orderId">—</span></div>
+      <div class="result-meta-row"><span class="k">ID de pago</span><span class="v" id="paymentId">—</span></div>
+      <div class="result-meta-row"><span class="k">Estado</span><span class="v" style="color: var(--ok);">Aprobado</span></div>
+      <div class="result-meta-row"><span class="k">Producción</span><span class="v">24 a 72 hs</span></div>
+    </div>
+    <p style="font-size:13px;">Vas a recibir un mail cuando tu pedido salga a despacho con el número de tracking de Andreani.</p>
+    <div class="result-cta">
+      <a class="btn btn-primary btn-lg" href="/">Volver al inicio</a>
+      <a class="btn btn-ghost btn-lg" href="https://wa.me/5491155553D3D" target="_blank">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script>
+  // MP devuelve query params: ?collection_id=...&collection_status=...&payment_id=...&external_reference=...
+  const p = new URLSearchParams(location.search);
+  document.getElementById('orderId').textContent = p.get('external_reference') || '—';
+  document.getElementById('paymentId').textContent = p.get('payment_id') || p.get('collection_id') || '—';
+  // Vaciar el carrito si el pago se aprobó
+  if (p.get('status') === 'approved' || p.get('collection_status') === 'approved') {
+    try { localStorage.removeItem('glod_cart'); } catch(e) {}
+  }
+</script>
+</body>
+</html>

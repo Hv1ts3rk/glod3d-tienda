@@ -1,0 +1,16 @@
+{
+  "name": "glod3d-tienda",
+  "version": "1.0.0",
+  "description": "Tienda online GLOD 3D Prints — frontend estático + backend serverless",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "mercadopago": "^2.0.15"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

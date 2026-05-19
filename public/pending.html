@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pago pendiente · GLÖD 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .result-page { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; }
+  .result-card { max-width: 560px; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 48px 40px; text-align: center; box-shadow: var(--shadow); }
+  .result-icon { width: 88px; height: 88px; margin: 0 auto 24px; border-radius: 999px; background: var(--primary); color: white; display: inline-flex; align-items: center; justify-content: center; }
+  .result-card h1 { font-family: var(--t-display); font-size: 32px; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .result-card p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+  .result-meta { background: var(--bg-2); border-radius: 10px; padding: 18px 22px; margin: 24px 0; text-align: left; }
+  .result-meta-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+  .result-meta-row .k { color: var(--ink-soft); font-family: var(--t-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .result-meta-row .v { font-family: var(--t-mono); font-weight: 600; }
+  .result-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .brand-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<div class="result-page">
+  <div class="result-card">
+    <div class="brand-line">
+      <svg width="36" height="36" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a1f4d"/><path d="M 75 20 A 42 42 0 0 0 25 80 A 30 30 0 0 1 75 20 Z" fill="#fff" opacity="0.9"/><text x="50" y="56" font-size="18" font-family="Space Grotesk,sans-serif" font-weight="700" fill="white" text-anchor="middle">GLÖD</text></svg>
+      <span style="font-family:'Space Grotesk'; font-weight:700; color: var(--primary); letter-spacing:0.04em;">GLÖD 3D PRINTS</span>
+    </div>
+    <div class="result-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <h1>Tu pago está pendiente</h1>
+    <p>Cuando Mercado Pago confirme el pago (puede tardar hasta 3 días hábiles si elegiste efectivo o transferencia), vamos a empezar la producción y te lo avisamos por email.</p>
+    <div class="result-meta">
+      <div class="result-meta-row"><span class="k">Pedido</span><span class="v" id="orderId">—</span></div>
+      <div class="result-meta-row"><span class="k">Estado</span><span class="v" style="color: var(--primary);">Pendiente</span></div>
+    </div>
+    <p style="font-size:13px;">Si pagaste con Rapipago o Pago Fácil, completá el pago en el local antes de las 48 hs siguientes.</p>
+    <div class="result-cta">
+      <a class="btn btn-primary btn-lg" href="/">Volver al inicio</a>
+      <a class="btn btn-ghost btn-lg" href="https://wa.me/5491155553D3D" target="_blank">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.getElementById('orderId').textContent = p.get('external_reference') || '—';
+</script>
+</body>
+</html>

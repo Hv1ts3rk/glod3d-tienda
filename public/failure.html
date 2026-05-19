@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pago rechazado · GLÖD 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .result-page { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; }
+  .result-card { max-width: 560px; width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 48px 40px; text-align: center; box-shadow: var(--shadow); }
+  .result-icon { width: 88px; height: 88px; margin: 0 auto 24px; border-radius: 999px; background: #c9591f; color: white; display: inline-flex; align-items: center; justify-content: center; }
+  .result-card h1 { font-family: var(--t-display); font-size: 32px; letter-spacing: -0.01em; margin: 0 0 12px; }
+  .result-card p { color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
+  .reasons { text-align: left; background: var(--bg-2); border-radius: 10px; padding: 18px 22px; margin: 20px 0; font-size: 14px; }
+  .reasons li { margin: 6px 0; color: var(--ink-2); }
+  .result-cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .brand-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<div class="result-page">
+  <div class="result-card">
+    <div class="brand-line">
+      <svg width="36" height="36" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0a1f4d"/><path d="M 75 20 A 42 42 0 0 0 25 80 A 30 30 0 0 1 75 20 Z" fill="#fff" opacity="0.9"/><text x="50" y="56" font-size="18" font-family="Space Grotesk,sans-serif" font-weight="700" fill="white" text-anchor="middle">GLÖD</text></svg>
+      <span style="font-family:'Space Grotesk'; font-weight:700; color: var(--primary); letter-spacing:0.04em;">GLÖD 3D PRINTS</span>
+    </div>
+    <div class="result-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <h1>El pago no se pudo procesar</h1>
+    <p>Mercado Pago rechazó la transacción. Tus productos siguen en el carrito.</p>
+    <ul class="reasons">
+      <strong style="display:block; margin-bottom: 8px;">Causas más comunes:</strong>
+      <li>• Datos de la tarjeta incorrectos</li>
+      <li>• Fondos insuficientes en la cuenta</li>
+      <li>• Tarjeta vencida o bloqueada</li>
+      <li>• El banco rechazó la operación (llamá al 0810 de tu banco)</li>
+    </ul>
+    <div class="result-cta">
+      <a class="btn btn-primary btn-lg" href="/?checkout=1">Intentar de nuevo</a>
+      <a class="btn btn-ghost btn-lg" href="https://wa.me/5491155553D3D" target="_blank">Ayuda por WhatsApp</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
